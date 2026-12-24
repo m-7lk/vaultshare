@@ -7,6 +7,8 @@ Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="VaultShare")
 
+from app.routes import status
+app.include_router(status.router)
 
 @app.get("/health")
 def health():
