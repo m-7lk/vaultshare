@@ -9,7 +9,8 @@ app = FastAPI(title="VaultShare")
 
 from app.routes import status
 app.include_router(status.router)
-
+from app.routes import auth
+app.include_router(auth.router)
 @app.get("/health")
 def health():
     return {"status": "ok"}
