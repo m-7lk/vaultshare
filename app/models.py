@@ -40,7 +40,6 @@ class Note(Base):
     owner = relationship("User", back_populates="notes")
     audit_logs = relationship("AuditLog", back_populates="note")
 
-
 class AuditLog(Base):
     __tablename__ = "audit_logs"
 
