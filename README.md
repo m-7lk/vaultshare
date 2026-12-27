@@ -1,19 +1,25 @@
-# VaultShare
+﻿# VaultShare
 
-Encrypted, expiring, one-time note sharing project (`m-7lk/vaultshare`).
+Encrypted, expiring, one-time notes application built with FastAPI and SQLAlchemy, with an advisory sensitivity classifier and audit logging.
 
-## Current Status
-- Baseline repository on `main` with initial setup and environment template.
-- Local SQLite database (`vaultshare.db`) exists for local development only; target is PostgreSQL (Neon) with envelope encryption.
+## Core Requirements Covered (R01-R06)
+- Sender accounts and anonymous recipient redemption links.
+- Note creation up to 5,000 characters, expiry from 10 minutes to 7 days, and optional passphrase.
+- Envelope encryption with per-note data keys and environment-based master keys.
+- Secure random link tokens with SHA-256 hash storage.
+- Atomic one-time redemption and owner revocation.
+- Advisory sensitivity classifier and owner audit log without plaintext.
 
-## Setup & Environment
-1. Copy `.env.example` to `.env` and fill in required environment variables (never commit `.env`).
-2. Install dependencies: `pip install -r requirements.txt`
+## Local Setup & Run
+py -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload
 
-## Requirements Status (R01-R06)
-- **R01** (Sender accounts & anonymous recipients): In progress / pending verification.
-- **R02** (Note limits, expiry 10m-7d, optional passphrase): Pending.
-- **R03** (Envelope encryption & key rotation): Pending.
-- **R04** (Secure tokens & SHA-256 hash storage): Pending.
-- **R05** (Atomic one-time redemption): Pending.
-- **R06** (Sensitivity advisor, dashboard, revoke, audit log): Pending.
+## Run Tests
+py -m pytest -v
+
+## Environment Variables (Examples Only)
+- DATABASE_URL
+- SESSION_SECRET
+- MASTER_KEY / ACTIVE_KEY_ID
