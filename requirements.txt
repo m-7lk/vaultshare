@@ -11,3 +11,4 @@ python-multipart
 pytest
 httpx
 email-validator
+psycopg[binary]
