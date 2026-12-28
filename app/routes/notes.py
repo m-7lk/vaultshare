@@ -183,10 +183,11 @@ def redeem_note(token: str, payload: RedeemNoteRequest, request: Request, db: Se
                 Note.id == note.id,
                 Note.consumed_at.is_(None),
                 Note.revoked_at.is_(None),
-                Note.expires_at > now.replace(tzinfo=None),
+                Note.expires_at > now,
             )
         )
         .values(consumed_at=now)
+        .execution_options(synchronize_session=False)
     )
     result = db.execute(stmt)
     if result.rowcount != 1:
@@ -261,6 +262,7 @@ def revoke_note(
             update(Note)
             .where(and_(Note.id == note.id, Note.revoked_at.is_(None), Note.consumed_at.is_(None)))
             .values(revoked_at=now)
+            .execution_options(synchronize_session=False)
         )
         res = db.execute(stmt)
         if res.rowcount == 1:
