@@ -9,4 +9,5 @@ argon2-cffi
 jinja2
 python-multipart
 pytest
-httpxemail-validator
+httpx
+email-validator
