@@ -17,5 +17,3 @@ app.include_router(notes_router)
 def health():
     return {"status": "ok"}
 
-from app.routes.auth import router as auth_router
-app.include_router(auth_router)
