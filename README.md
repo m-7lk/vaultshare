@@ -29,7 +29,7 @@ py -m pytest -v
 - Live API: https://vaultshare-gwjk.onrender.com (PostgreSQL / Neon)
 - Fix applied in commit `4f7768a`: resolved offset-naive/offset-aware datetime comparison in `redeem_note` (`synchronize_session=False` + UTC).
 - Verified flows: note creation (`201`), one-time redemption (`200`), duplicate conflict (`409`), owner notes & audit logs (`200`), revocation (`200`), post-revoke redeem anti-enumeration (`404`), and health check (`200`).
-- ### API Verification Screenshots
+ ### API Verification Screenshots
 Uploaded to the repository root (`WhatsApp Image 2026-12-28 at ...`):
 - Health check (`200`)
 - Create note (`201`)
