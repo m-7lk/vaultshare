@@ -23,3 +23,9 @@ py -m pytest -v
 - DATABASE_URL
 - SESSION_SECRET
 - MASTER_KEY / ACTIVE_KEY_ID
+@'
+
+## Live Deployment & Verification
+- Live API: https://vaultshare-gwjk.onrender.com (PostgreSQL / Neon)
+- Fix applied in commit `4f7768a`: resolved offset-naive/offset-aware datetime comparison in `redeem_note` (`synchronize_session=False` + UTC).
+- Verified flows: note creation (`201`), one-time redemption (`200`), duplicate conflict (`409`), owner notes & audit logs (`200`), revocation (`200`), post-revoke redeem anti-enumeration (`404`), and health check (`200`).
