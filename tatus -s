@@ -1,0 +1,21 @@
+[1mdiff --git a/app/main.py b/app/main.py[m
+[1mindex 99e7160..543e921 100644[m
+[1m--- a/app/main.py[m
+[1m+++ b/app/main.py[m
+[36m@@ -2,11 +2,16 @@[m [mfrom fastapi import FastAPI[m
+ [m
+ import app.models  # noqa: F401[m
+ from app.db import Base, engine[m
+[32m+[m[32mfrom app.routes.auth import router as auth_router[m
+[32m+[m[32mfrom app.routes.notes import router as notes_router[m
+ [m
+ Base.metadata.create_all(bind=engine)[m
+ [m
+ app = FastAPI(title="VaultShare")[m
+ [m
+[32m+[m[32mapp.include_router(auth_router)[m
+[32m+[m[32mapp.include_router(notes_router)[m
+[32m+[m
+ [m
+ @app.get("/health")[m
+ def health():[m
