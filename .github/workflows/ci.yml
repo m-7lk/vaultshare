@@ -31,6 +31,7 @@ jobs:
           SECRET_KEY: ci-test-secret-key-change-in-prod
           SESSION_SECRET: ci-test-session-secret-change-in-prod
           MASTER_KEY: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
+          MASTER_KEY_B64: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
           ACTIVE_KEY_ID: key-v1
           ENVIRONMENT: test
         run: |
