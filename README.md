@@ -37,3 +37,5 @@ Uploaded to the repository root (`WhatsApp Image 2026-12-28 at ...`):
 - Duplicate conflict (`409`)
 - Revocation & anti-enumeration (`200` / `404`)
 - Owner notes & audit logs (`200`)
+## Demo Video
+[VaultShare Walkthrough](https://drive.google.com/file/d/1gLcFo_qbfir7Gw7hu7dhkFRrmfSz3rPA/view?usp=sharing)
